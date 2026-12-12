@@ -19,7 +19,6 @@ export default class GTATunesAudioController
     private generator?: GTATunesPlayer.PCMFrameGenerator;
 
     private buffer = new Float32Array(0);
-    private nextChunkTime = 0;
     private generation = 0;
     private reading = false;
     private ended = false;
@@ -42,10 +41,10 @@ export default class GTATunesAudioController
 
         this.output = new ReadableStream<Float32Array>(
             {
-                pull: async controller => {
-                    await this.waitForNextChunk();
-
-                    // The previous chunk has now had time to finish playing.
+                // The consumer must apply backpressure to pace audio playback.
+                pull: controller => {
+                    // All source samples have been handed to the consumer.
+                    // Playback completion depends on the consumer's own buffering.
                     if (this.endPending && !this.generator && this.buffer.length === 0) {
                         this.endPending = false;
                         this.emit('ended');
@@ -55,7 +54,6 @@ export default class GTATunesAudioController
 
                     this.fillBuffer();
                 },
-
                 cancel: () => {
                     this.clearSource();
                     this.generator = undefined;
@@ -184,21 +182,5 @@ export default class GTATunesAudioController
                     this.fillBuffer();
                 }
             });
-    }
-
-    private async waitForNextChunk(): Promise<void> {
-        const now = performance.now();
-
-        this.nextChunkTime = Math.max(now, this.nextChunkTime);
-
-        const delay = this.nextChunkTime - now;
-
-        this.nextChunkTime += this.chunkDuration;
-
-        if (delay > 0) {
-            await new Promise<void>(resolve => {
-                setTimeout(resolve, delay);
-            });
-        }
     }
 }
