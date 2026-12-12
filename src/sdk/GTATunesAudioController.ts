@@ -25,8 +25,11 @@ export default class GTATunesAudioController
     private ended = false;
     private endPending = false;
 
-    constructor(chunkDuration = 20) {
+    constructor() {
         super();
+
+        const chunkDuration = 100; // 100ms audio chunks
+
         this.framesPerChunk = Math.round((PCM_FORMAT.sampleRate * chunkDuration) / 1000);
 
         if (!Number.isSafeInteger(this.framesPerChunk) || this.framesPerChunk < 1) {

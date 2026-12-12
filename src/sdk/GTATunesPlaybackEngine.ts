@@ -16,7 +16,7 @@ export default class GTATunesPlaybackEngine extends EventEmitter<{
     constructor(
         private readonly decoder: OggDecoder,
         private readonly audio: AudioDriver,
-        public readonly controller: GTATunesAudioController = new GTATunesAudioController(20)
+        public readonly controller: GTATunesAudioController = new GTATunesAudioController()
     ) {
         super();
 
@@ -27,7 +27,7 @@ export default class GTATunesPlaybackEngine extends EventEmitter<{
         controller.output.pipeTo(audio.input);
     }
 
-    public get state(): typeof this._state {
+    public get state(): GTATunesPlaybackEngineState {
         return this.audio.destroyed ? 'destroyed' : this._state;
     }
 
