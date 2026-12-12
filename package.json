@@ -34,7 +34,7 @@
     ],
     "scripts": {
         "dev": "vite",
-        "build": "tsc --noEmit && vite build",
+        "build": "node scripts/build.mjs",
         "test": "npm run build && node --test tests/*.test.mjs",
         "typecheck": "tsc --noEmit",
         "preview": "vite preview",
@@ -42,7 +42,8 @@
         "lint-check": "eslint .",
         "pretty": "prettier --write src/",
         "pretty-check": "prettier --check src/",
-        "csf": "npm run pretty && npm run lint"
+        "csf": "npm run pretty && npm run lint",
+        "prepare": "npm run build"
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
