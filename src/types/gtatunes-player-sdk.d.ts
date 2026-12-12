@@ -2,6 +2,7 @@ import type { GTATunes } from '@gtatunes/rest-dk/types/gtatunes';
 
 export namespace GTATunesPlayer {
     type PCMFrameGenerator = (frames: number) => Float32Array;
+    type GameBroadcastItem = SanAndreas.BroadcastItem | III.BroadcastItem | VI.BroadcastItem | ViceCity.BroadcastItem;
 
     namespace Generic {
         type Broadcast<Item extends BroadcastItem = BroadcastItem> = {
