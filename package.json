@@ -58,7 +58,7 @@
         "vite-plugin-dts": "^5.1.2"
     },
     "dependencies": {
-        "@gtatunes/rest-dk": "../sdk_rest",
+        "@gtatunes/rest-dk": "github:gtatunes/rest-dk#v0.0.1-prerelease",
         "@vue/reactivity": "^3.5.47",
         "eventemitter3": "^5.0.4",
         "ofetch": "^1.5.1",
