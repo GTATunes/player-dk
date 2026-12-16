@@ -7,7 +7,8 @@ import { EventEmitter } from 'eventemitter3';
 import { customRef } from '@vue/reactivity';
 
 export default class GTATunesPlayback<
-    Item extends GTATunesPlayer.Generic.BroadcastItem = GTATunesPlayer.Generic.BroadcastItem
+    Item extends GTATunesPlayer.Generic.BroadcastItem = GTATunesPlayer.Generic.BroadcastItem,
+    Engine extends GTATunesPlaybackEngine = GTATunesPlaybackEngine
 > extends EventEmitter<{
     'broadcast.change': [broadcast: GTATunesBroadcast<Item>];
     'item.change': [item: Item, index: number];
@@ -15,7 +16,7 @@ export default class GTATunesPlayback<
     private _broadcast: GTATunesBroadcast<Item> | undefined = undefined;
 
     constructor(
-        public readonly engine: GTATunesPlaybackEngine,
+        public readonly engine: Engine,
         protected readonly player: GTATunesPlayerSDK
     ) {
         super();
@@ -30,7 +31,7 @@ export default class GTATunesPlayback<
     }
 
     async changeBroadcast(
-        create: (engine: GTATunesPlaybackEngine, player: GTATunesPlayerSDK) => Promise<GTATunesBroadcast<Item>>
+        create: (engine: Engine, player: GTATunesPlayerSDK) => Promise<GTATunesBroadcast<Item>>
     ): Promise<void> {
         this.engine.stop();
         this.engine.static();
@@ -89,8 +90,16 @@ export default class GTATunesPlayback<
             item.invalidate();
         });
 
-        this.engine.on('state.change', () => {
+        this.engine.on('state.change', (newState) => {
             state.invalidate();
+
+            if (newState === 'destroyed' || newState === 'stopped') {
+                this._broadcast = undefined;
+                index.invalidate();
+                item.invalidate();
+                broadcastId.invalidate();
+                items.invalidate();
+            }
         });
 
         return {

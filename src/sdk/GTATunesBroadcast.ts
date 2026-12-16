@@ -27,7 +27,6 @@ export default class GTATunesBroadcast<Item extends GTATunesPlayer.Generic.Broad
         }
 
         await this.engine.playURL(this.rest.urls.create(item.audio_path));
-        this.engine.resume();
         this._currentIndex = index;
         this.emit('item.change', item, index);
     }

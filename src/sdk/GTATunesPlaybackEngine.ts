@@ -6,7 +6,7 @@ import EventEmitter from 'eventemitter3';
 
 export type GTATunesPlaybackEngineState = 'playing' | 'paused' | 'static' | 'stopped' | 'destroyed';
 
-export default class GTATunesPlaybackEngine extends EventEmitter<{
+export default class GTATunesPlaybackEngine<Driver extends AudioDriver = AudioDriver> extends EventEmitter<{
     ended: [];
     'state.change': [state: GTATunesPlaybackEngineState];
 }> {
@@ -15,7 +15,7 @@ export default class GTATunesPlaybackEngine extends EventEmitter<{
 
     constructor(
         private readonly decoder: OggDecoder,
-        private readonly audio: AudioDriver,
+        public readonly audio: Driver,
         public readonly controller: GTATunesAudioController = new GTATunesAudioController()
     ) {
         super();

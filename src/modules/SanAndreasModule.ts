@@ -29,27 +29,18 @@ export default class SanAndreasModule extends AbstractSDKModule {
         songsPerSegment?: number;
         cache?: GTATunesPlayer.SanAndreas.BroadcastGeneratorCache;
     }): GTATunesPlayer.SanAndreas.Broadcast | Promise<GTATunesPlayer.SanAndreas.Broadcast> {
+        if (options.cache === undefined) {
+            return this.generateBroadcastCache(options.station)
+                .then(cache => this.generateBroadcast({
+                    ...options,
+                    cache
+                }));
+        }
+
         const broadcast: GTATunesPlayer.SanAndreas.Broadcast = {
             station_key: options.station,
             items: []
         };
-
-        if (options.cache === undefined) {
-            return Promise.all([
-                this.sdk.rest.m.sa.getGameSegments().then(i => randomizeArray(i)),
-                this.sdk.rest.m.sa.getStationSegments(broadcast.station_key).then(i => randomizeArray(i)),
-                this.sdk.rest.m.sa.getSongs(broadcast.station_key).then(i => randomizeArray(i))
-            ]).then(([game_segments, station_segments, songs]) =>
-                this.generateBroadcast({
-                    station: broadcast.station_key,
-                    cache: {
-                        game_segments,
-                        station_segments,
-                        songs
-                    }
-                })
-            );
-        }
 
         const SONGS_PER_ADVERT = Math.max(1, options.songsPerAdvert ?? 9);
         const SONGS_PER_SEGMENT = Math.max(1, options.songsPerSegment ?? 3);
@@ -95,5 +86,19 @@ export default class SanAndreasModule extends AbstractSDKModule {
         }
 
         return broadcast;
+    }
+
+    public generateBroadcastCache(station: string): Promise<GTATunesPlayer.SanAndreas.BroadcastGeneratorCache> {
+        return Promise.all([
+            this.sdk.rest.m.sa.getGameSegments().then(i => randomizeArray(i)),
+            this.sdk.rest.m.sa.getStationSegments(station).then(i => randomizeArray(i)),
+            this.sdk.rest.m.sa.getSongs(station).then(i => randomizeArray(i))
+        ]).then(
+            ([game_segments, station_segments, songs]) => ({
+                game_segments,
+                station_segments,
+                songs
+            })
+        );
     }
 }
