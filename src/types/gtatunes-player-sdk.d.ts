@@ -10,6 +10,9 @@ export namespace GTATunesPlayer {
             items: Item[];
         };
 
+        /**
+         * @deprecated use GTATunesPlayer.GameBroadcastItem
+         */
         type BroadcastItem = {
             audio_path: string;
         };

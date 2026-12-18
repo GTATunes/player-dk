@@ -7,7 +7,7 @@ import { EventEmitter } from 'eventemitter3';
 import { customRef } from '@vue/reactivity';
 
 export default class GTATunesPlayback<
-    Item extends GTATunesPlayer.Generic.BroadcastItem = GTATunesPlayer.Generic.BroadcastItem,
+    Item extends GTATunesPlayer.GameBroadcastItem = GTATunesPlayer.GameBroadcastItem,
     Engine extends GTATunesPlaybackEngine = GTATunesPlaybackEngine
 > extends EventEmitter<{
     'broadcast.change': [broadcast: GTATunesBroadcast<Item>];
