@@ -39,8 +39,7 @@ export default class GTATunesBroadcast<Item extends GTATunesPlayer.GameBroadcast
         }
 
         await this.engine.playURL(
-            this.rest.urls.create(item.audio_path, {
-                uriParams: [],
+            this.rest.urls.rawBuild(item.audio_path, {
                 query
             })
         );

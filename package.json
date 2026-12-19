@@ -1,6 +1,6 @@
 {
     "name": "@gtatunes/player-dk",
-    "version": "0.0.3",
+    "version": "0.0.4",
     "type": "module",
     "main": "./dist/index.js",
     "types": "./dist/index.d.ts",
@@ -59,7 +59,7 @@
         "vite-plugin-dts": "^5.1.2"
     },
     "dependencies": {
-        "@gtatunes/rest-dk": "github:gtatunes/rest-dk#v0.0.1-prerelease",
+        "@gtatunes/rest-dk": "github:gtatunes/rest-dk#v0.0.2-prerelease",
         "@vue/reactivity": "^3.5.47",
         "eventemitter3": "^5.0.4",
         "ofetch": "^1.5.1",
