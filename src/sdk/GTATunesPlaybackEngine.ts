@@ -81,7 +81,7 @@ export default class GTATunesPlaybackEngine<Driver extends AudioDriver = AudioDr
     }
 
     public stop(): void {
-        this.audioAbort?.abort();
+        this.audioAbort?.abort('playback stopped');
         this.audioAbort = undefined;
 
         this.controller.clearSource();
