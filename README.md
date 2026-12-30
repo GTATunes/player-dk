@@ -22,7 +22,7 @@ npm install @gtatunes/player-dk # soon™
 
 The packages entry point exposes a function to create an instance of the `GTATunesPlayerSDK`.
 
-*Note: You will be an instance of the `GTATunesRestSDK` for the `GTATunesPlayerSDK`*
+*Note: You will need to create a `GTATunesRestSDK` instance for the `GTATunesPlayerSDK` constructor.*
 
 ```ts
 const rest = createGTATunesRestSDK(); // see @gtatunes/rest-dk
