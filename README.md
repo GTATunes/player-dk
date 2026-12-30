@@ -181,11 +181,11 @@ Pausing or switching to static does not discard the current audio source. Callin
 
 The engine exposes a readonly `state` property with the following possible values:
 
-- `playing` – Normal PCM playback.
-- `paused` – Generated silence is being output.
-- `static` – Generated static is being output.
-- `stopped` – Playback has been stopped.
-- `destroyed` – The audio driver has been destroyed.
+- `playing` - Normal PCM playback.
+- `paused` - Generated silence is being output.
+- `static` - Generated static is being output.
+- `stopped` - Playback has been stopped.
+- `destroyed` - The audio driver has been destroyed.
 
 You can listen for state changes using the `state.change` event.
 
